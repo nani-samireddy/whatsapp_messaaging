@@ -28,6 +28,7 @@
   "filtered_records_html",
   "template_target_field",
   "text_template_section",
+  "allowed_source_fields",
   "message_preview",
   "template_edit_trigger",
   "media_section",
@@ -204,6 +205,14 @@
    "label": "From",
    "options": "WhatsApp Phone Number ID",
    "reqd": 1
+  },
+  {
+   "fieldname": "allowed_source_fields",
+   "fieldtype": "Long Text",
+   "label": "Allowed Source Fields (JSON)",
+   "default": "[]",
+   "permlevel": 1,
+   "description": "Administrator-approved source field names, for example [\"patient_name\", \"appointment_date\"]. Only approved, readable business fields can be inserted into messages. Account and secret fields are never available."
   }
  ],
  "index_web_pages_for_search": 1,
@@ -249,6 +258,18 @@
    "report": 1,
    "role": "Whatsapp Editor",
    "share": 1,
+   "write": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Whatsapp Admin",
+   "permlevel": 1,
+   "read": 1,
    "write": 1
   }
  ],

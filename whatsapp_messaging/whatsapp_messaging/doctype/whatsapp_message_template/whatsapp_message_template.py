@@ -5,6 +5,7 @@ from frappe.model.document import Document
 import frappe
 from frappe import _
 from whatsapp_messaging.utils import datetime_to_cron_format, encode_to_alphanumeric
+from whatsapp_messaging.template_security import parse_allowed_fields
 
 class WhatsAppMessageTemplate(Document):
 
@@ -21,6 +22,7 @@ class WhatsAppMessageTemplate(Document):
 			self.handle_scheduled_job()
 
 	def validate(self):
+		parse_allowed_fields(self.get("allowed_source_fields"))
 		self.invalidate_cache()
 		if self.is_scheduled_event():
 			self.handle_scheduled_job(update_existing=True)

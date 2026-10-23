@@ -7,7 +7,8 @@
  "field_order": [
   "basic_details_section",
   "whatsapp_api_url",
-  "whatsapp_api_version"
+  "whatsapp_api_version",
+  "enable_outbound_messages"
  ],
  "fields": [
   {
@@ -16,7 +17,7 @@
    "label": "Basic Details"
   },
   {
-   "default": "v19.0",
+   "default": "v26.0",
    "fieldname": "whatsapp_api_version",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -30,6 +31,14 @@
    "in_list_view": 1,
    "label": "URL",
    "reqd": 1
+  },
+  {
+   "fieldname": "enable_outbound_messages",
+   "fieldtype": "Check",
+   "label": "Enable Outbound Requests",
+   "default": "0",
+   "permlevel": 1,
+   "description": "Allows message sends and media uploads. Keep disabled until the integration is configured and tested."
   }
  ],
  "index_web_pages_for_search": 1,
@@ -59,6 +68,12 @@
    "read": 1,
    "role": "Whatsapp Admin",
    "share": 1,
+   "write": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 1,
+   "read": 1,
    "write": 1
   }
  ],

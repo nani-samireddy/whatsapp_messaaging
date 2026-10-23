@@ -19,9 +19,12 @@ class WhatsAppMedia(Document):
 			self.name = self.media_url
 
 	def after_insert(self):
+		if self.media_type != "Upload":
+			return
 		frappe.enqueue(
 			upload_media_to_whatsapp,
 			queue="long",
+			enqueue_after_commit=True,
 			media_file=self.media_attachment,
 			doc=self
 		)

@@ -130,3 +130,7 @@ Pre-commit is configured to use the following tools for checking and formatting 
 ### License
 
 mit
+
+### Review and improvement work
+
+See the [end-to-end review and inbox design](docs/reviews/2026-10-18/REVIEW-AND-INBOX-DESIGN.md) and [local implementation progress](docs/IMPLEMENTATION-PROGRESS.md). The current security branch is not deployment-ready; local regression tests run with `python3 -m unittest discover -s tests -v`.

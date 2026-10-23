@@ -4,6 +4,7 @@ from frappe.integrations.utils import make_post_request
 from whatsapp_messaging.utils import format_phone_number
 from whatsapp_messaging.utils.config import get_cloud_api_url, get_headers
 from whatsapp_messaging.utils.log_manager import log_wa_message
+from whatsapp_messaging.send_security import require_outbound_enabled
 
 def send_message(payload, media_doc_name = "", headers=None, url=None):
 	"""
@@ -26,10 +27,11 @@ def send_message(payload, media_doc_name = "", headers=None, url=None):
 				   and raises an exception.
 	"""
 
+	require_outbound_enabled()
 	try:
 		# Get the URL and headers
 		# Make the request
-		response = make_post_request(url, data=json.dumps(payload), headers=headers)
+		response = make_post_request(url, data=json.dumps(payload), headers=headers, timeout=(5, 30))
 
 		# Log the message if the response is 200
 		if response.get('messages'):

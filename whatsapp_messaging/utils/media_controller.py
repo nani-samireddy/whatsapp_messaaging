@@ -5,10 +5,12 @@ from frappe.utils.file_manager import get_file
 from requests_toolbelt import MultipartEncoder
 from whatsapp_messaging.utils import mime_type_to_message_type
 from whatsapp_messaging.utils.config import get_cloud_api_url, get_headers
+from whatsapp_messaging.send_security import require_outbound_enabled
 
 
 def upload_media_to_whatsapp(media_file, doc):
 	'''This function is used to upload media to WhatsApp'''
+	require_outbound_enabled()
 	doc.media_id = "Upload media..."
 	doc.save()
 	
@@ -31,7 +33,7 @@ def upload_media_to_whatsapp(media_file, doc):
 		}
 		payload = MultipartEncoder(payload)
 		headers["Content-Type"] = payload.content_type
-		response = make_post_request(url, data=payload, headers=headers)
+		response = make_post_request(url, data=payload, headers=headers, timeout=(5, 60))
 
 		# If media id is present, save it to the doc
 		if response.get('id'):

@@ -245,7 +245,7 @@ function update_parent_doc_field_options(
 		"whatsapp_messaging.utils.get_input_fields",
 		{
 			doctype: doctype,
-			input_fieldtypes: input_fieldtypes,
+			input_types: input_fieldtypes.length ? input_fieldtypes : null,
 		},
 	).then((r) => {
 		if (r.message) {
